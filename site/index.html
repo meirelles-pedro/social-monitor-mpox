@@ -458,25 +458,27 @@ fetch('data/observatorio.json').then(r=>r.json()).then(D=>{
   const hs=d3.select('#hchart');
   function drawH(){
     const W=hs.node().clientWidth,H=300,m={t:56,r:10,b:24,l:10};hs.attr('viewBox',`0 0 ${W} ${H}`);hs.selectAll('*').remove();
-    const x=d3.scaleBand().domain(S.map(d=>d.d)).range([m.l,W-m.r]).padding(.14);
-    const y=d3.scaleLinear().domain([0,pk.painel]).range([H-m.b,m.t]);
+    const S7=S.slice(-7),m30=K.media30;
+    const x=d3.scaleBand().domain(S7.map(d=>d.d)).range([m.l,W-m.r]).padding(.28);
+    const y=d3.scaleLinear().domain([0,Math.max(d3.max(S7,d=>d.painel),m30)*1.08]).range([H-m.b,m.t]);
     const hot=d=>d.d>=low.d&&d.painel>=2000;
-    hs.append('g').selectAll('rect').data(S).join('rect').attr('x',d=>x(d.d)).attr('width',x.bandwidth()).attr('rx',Math.min(3,x.bandwidth()/2))
+    hs.append('g').selectAll('rect').data(S7).join('rect').attr('x',d=>x(d.d)).attr('width',x.bandwidth()).attr('rx',4)
       .attr('y',H-m.b).attr('height',0).attr('fill',d=>hot(d)?css('--mag'):css('--sea')).attr('opacity',d=>d.parcial?.5:1)
-      .transition().duration(reduce?0:900).delay((d,i)=>reduce?0:i*14).attr('y',d=>y(d.painel)).attr('height',d=>y(0)-y(d.painel));
-    hs.append('g').selectAll('rect').data(S).join('rect').attr('x',d=>x(d.d)-1).attr('width',x.step()).attr('y',m.t-40).attr('height',H-m.b-m.t+40).attr('fill','transparent').style('cursor','pointer')
-      .on('pointermove',(ev,d)=>showTip(ev,`<b>${dd(d.d)}</b> · <span class="num">${fmt(d.painel)}</span> publicações<br><span style="opacity:.7">clique para ver o que circulou</span>`)).on('pointerleave',hideTip).on('click',(ev,d)=>{hideTip();openMini(d.d,ev)});
+      .transition().duration(reduce?0:900).delay((d,i)=>reduce?0:i*60).attr('y',d=>y(d.painel)).attr('height',d=>y(0)-y(d.painel));
+    hs.append('g').selectAll('text').data(S7).join('text').attr('x',d=>x(d.d)+x.bandwidth()/2).attr('y',d=>y(d.painel)-6).attr('text-anchor','middle')
+      .attr('font-size',11).attr('font-family','JetBrains Mono').attr('font-weight',600).attr('fill',css('--soft')).text(d=>fmt(d.painel));
+    hs.append('g').selectAll('rect').data(S7).join('rect').attr('x',d=>x(d.d)-x.step()*x.paddingInner()/2).attr('width',x.step()).attr('y',m.t-40).attr('height',H-m.b-m.t+40).attr('fill','transparent').style('cursor','pointer')
+      .on('pointermove',(ev,d)=>showTip(ev,`<b>${dd(d.d)}</b>${d.parcial?' (até agora)':''} · <span class="num">${fmt(d.painel)}</span> publicações<br><span style="opacity:.7">clique para ver o que circulou</span>`)).on('pointerleave',hideTip).on('click',(ev,d)=>{hideTip();openMini(d.d,ev)});
     hs.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',H-m.b).attr('y2',H-m.b).attr('stroke',css('--line'));
-    [S[0],S.find(d=>d.d==='2026-12-01')].forEach(d=>hs.append('text').attr('x',x(d.d)).attr('y',H-6).attr('font-size',11).attr('font-family','JetBrains Mono').attr('fill',css('--faint')).text(dd(d.d)));
-    const cx=x(pk.d)+x.bandwidth()/2,cy=y(pk.painel);
+    S7.forEach(d=>hs.append('text').attr('x',x(d.d)+x.bandwidth()/2).attr('y',H-6).attr('text-anchor','middle').attr('font-size',11).attr('font-family','JetBrains Mono').attr('fill',css('--faint')).text(d.parcial?'hoje':dd(d.d)));
+    hs.append('text').attr('x',m.l).attr('y',25).attr('font-size',11.5).attr('font-weight',700).attr('letter-spacing','.04em').attr('fill',css('--soft')).text('ÚLTIMOS 7 DIAS');
     const ont=S.filter(d=>!d.parcial).slice(-1)[0];
     const tg=hs.append('g').attr('transform',`translate(${W-m.r},${8})`);
     const tt=tg.append('text').attr('text-anchor','end').attr('x',-10).attr('y',17).attr('font-size',11.5).attr('font-weight',600).attr('fill',css('--soft'));
     tt.append('tspan').text(`ontem (${dd(ont.d)}) · `);tt.append('tspan').attr('font-family','JetBrains Mono').attr('font-weight',700).attr('fill',css('--ink')).text(fmt(ont.painel));tt.append('tspan').text(' publicações');
     const bb=tt.node().getBBox();tg.insert('rect','text').attr('x',bb.x-10).attr('y',bb.y-5).attr('width',bb.width+20).attr('height',bb.height+10).attr('rx',(bb.height+10)/2).attr('fill',css('--bg')).attr('stroke',css('--line'));
-    const nov=S.filter(d=>d.d<'2026-12-01'),avg=d3.mean(nov,d=>d.painel);
-    hs.append('line').attr('x1',x(nov[0].d)).attr('x2',x(nov[nov.length-1].d)+x.bandwidth()).attr('y1',y(avg)).attr('y2',y(avg)).attr('stroke',css('--ink')).attr('stroke-dasharray','3 3').attr('opacity',.5);
-    hs.append('text').attr('x',x(nov[0].d)).attr('y',y(avg)-8).attr('font-size',12).attr('font-weight',600).attr('fill',css('--soft')).text(`média de novembro: ${fmt(avg)}/dia`);
+    hs.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(m30)).attr('y2',y(m30)).attr('stroke',css('--ink')).attr('stroke-dasharray','3 3').attr('opacity',.5);
+    hs.append('text').attr('x',m.l).attr('y',y(m30)-6).attr('font-size',12).attr('font-weight',600).attr('fill',css('--soft')).attr('paint-order','stroke').attr('stroke','#fff').attr('stroke-width',4).text(`média dos últimos 30 dias: ${fmt(m30)}/dia`);
   }
   new ResizeObserver(drawH).observe(hs.node());
 
