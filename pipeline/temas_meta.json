@@ -1,0 +1,189 @@
+{
+ "Vacina e acesso": {
+  "desc": "Falta de doses, postos sem vacina e cobrança por vacinação ampla. Aparecem também as regras de quem pode se vacinar pelo SUS (pessoas vivendo com HIV e usuários de PrEP, por etapas) e a compra de 20 e depois 25 mil doses, o máximo que o único fabricante disponibilizou.",
+  "termos": [
+   "vacina",
+   "vacinas",
+   "vacinação",
+   "vacinar",
+   "vacinei",
+   "vacinado",
+   "vacinada"
+  ]
+ },
+ "Carnaval e festas": {
+  "desc": "O medo de que o Carnaval 2027 e as festas de fim de ano espalhem a doença. Mistura humor e ansiedade: memes do tipo \"vão estragar meu Carnaval\", pedidos de vacina antes da folia, festas que adiaram edições e a pergunta se o Carnaval deveria acontecer.",
+  "termos": [
+   "carnaval",
+   "carnatal",
+   "folia",
+   "bloquinho",
+   "micareta",
+   "réveillon",
+   "ano novo"
+  ]
+ },
+ "Casos e mortes": {
+  "desc": "O noticiário dos números: boletins de casos por estado e cidade, as primeiras mortes no Rio de Janeiro e em São Paulo e os casos em crianças. É o tema mais puxado por imprensa e páginas de notícia locais.",
+  "termos": [
+   "casos confirmados",
+   "caso confirmado",
+   "novos casos",
+   "aumento de casos",
+   "número de casos",
+   "casos de mpox",
+   "caso suspeito"
+  ]
+ },
+ "Cobrança e disputa política": {
+  "desc": "A falta de vacina vira disputa política. De um lado, acusações de omissão do governo federal, a investigação do MPF e comparações com a gestão da Covid-19; do outro, quem defende o governo citando a escassez mundial de doses.",
+  "termos": [
+   "cadê a vacina",
+   "cadê as vacinas",
+   "cade a vacina",
+   "cade as vacinas",
+   "governo lula",
+   "lula",
+   "bolsonaro"
+  ]
+ },
+ "Sintomas e transmissão": {
+  "desc": "Como a mpox passa e como reconhecer: contato com lesões, secreções e objetos, não só pelo sexo; lesões na pele, febre, ínguas e dor ao evacuar ou engolir. Inclui dúvidas sobre academia, transporte público e praia.",
+  "termos": [
+   "sintoma",
+   "sintomas",
+   "lesões",
+   "lesão",
+   "feridas",
+   "bolhas",
+   "bolinhas"
+  ]
+ },
+ "Covid e pandemia": {
+  "desc": "Comparações com a Covid-19: o medo de uma \"nova pandemia\", críticas e defesas da resposta do governo e alertas sobre a circulação simultânea de Covid, mpox, sarna e dengue no fim do ano.",
+  "termos": [
+   "covid",
+   "covid-19",
+   "pandemia",
+   "esse filme",
+   "quarentena",
+   "lockdown"
+  ]
+ },
+ "Celebridades": {
+  "desc": "Artistas e influenciadores entram na conversa: Pabllo Vittar e outros nomes cobrando vacina, Gil do Vigor pedindo campanha nacional e a médica Thelma Assis esclarecendo dúvidas. Concentra-se quase todo em meados de dezembro.",
+  "termos": [
+   "pabllo",
+   "gil do vigor",
+   "vinicius oliveira",
+   "viniveiroli",
+   "virginia",
+   "erika hilton",
+   "thelminha"
+  ]
+ },
+ "Tentativa de vacinação (relatos)": {
+  "desc": "Pessoas contando que tentaram se vacinar e não conseguiram, encontraram o posto sem doses ou ficaram fora dos grupos prioritários, e também quem comemora ter tomado a vacina.",
+  "termos": [
+   "tentei me vacinar",
+   "tentar me vacinar",
+   "fui tentar",
+   "tentei tomar a vacina",
+   "não consegui me vacinar",
+   "não consegui tomar",
+   "consegui me vacinar"
+  ]
+ },
+ "Termo varíola dos macacos": {
+  "desc": "Publicações que usam o nome antigo da doença. Inclui a disputa sobre o nome: quem insiste em \"varíola dos macacos\" e quem lembra que a OMS mudou para mpox para reduzir o estigma.",
+  "termos": [
+   "varíola dos macacos",
+   "variola dos macacos",
+   "monkeypox",
+   "monkey pox"
+  ]
+ },
+ "Recorte LGBT+ e estigma": {
+  "desc": "A associação da doença a homens gays e bissexuais. Reúne tanto falas estigmatizantes (\"doença de gay\") quanto respostas contra o preconceito, muitas vezes com paralelos com a epidemia de HIV/aids.",
+  "termos": [
+   "gay",
+   "gays",
+   "lgbt",
+   "lgbtqia",
+   "hsh",
+   "homens que fazem sexo com homens",
+   "orientação sexual"
+  ]
+ },
+ "Transmissão sexual em debate (é IST?)": {
+  "desc": "A discussão sobre se a mpox é ou não uma infecção sexualmente transmissível, o papel do contato íntimo e o alerta de que a camisinha não protege totalmente.",
+  "termos": [
+   "ist",
+   "não é ist",
+   "sexualmente transmissível",
+   "camisinha",
+   "preservativo",
+   "como pega",
+   "se pega"
+  ]
+ },
+ "Desinformação (como assunto)": {
+  "desc": "Publicações que falam de desinformação: checagens, listas de mitos e verdades e alertas sobre boatos e fake news sobre a doença.",
+  "termos": [
+   "fake news",
+   "desinformação",
+   "boato",
+   "boatos",
+   "teoria da conspiração",
+   "plandemia",
+   "doença inventada"
+  ]
+ },
+ "Moralização e ofensa": {
+  "desc": "Julgamentos morais sobre quem pega mpox, tratando a doença como castigo ou culpando comportamentos sexuais, além de ofensas diretas.",
+  "termos": [
+   "castigo",
+   "pecado",
+   "levítico",
+   "seleção natural",
+   "promíscuo",
+   "promíscua",
+   "promiscuidade"
+  ]
+ },
+ "Relato em primeira pessoa": {
+  "desc": "Pessoas falando da própria experiência com a doença ou com a suspeita dela. Aqui não reproduzimos nenhum desses relatos.",
+  "termos": [
+   "eu tive mpox",
+   "tive mpox",
+   "já tive mpox",
+   "peguei mpox",
+   "estou com mpox",
+   "to com mpox",
+   "tô com mpox"
+  ]
+ },
+ "Crianças": {
+  "desc": "Casos de mpox em crianças, como os registrados no estado do Rio e a suspeita em uma escola de Niterói, e orientações a pais e responsáveis.",
+  "termos": [
+   "em crianças",
+   "nas crianças",
+   "casos em crianças",
+   "criança com",
+   "crianças com",
+   "mpox infantil",
+   "pediatra"
+  ]
+ },
+ "Medo e autodiagnóstico": {
+  "desc": "Medo de pegar a doença e a dúvida sobre os próprios sintomas: \"será que é mpox?\", sustos com uma ferida ou espinha e a ansiedade com o noticiário. Não reproduzimos relatos individuais.",
+  "termos": [
+   "tô com medo",
+   "medo de pegar",
+   "que medo",
+   "será que é mpox",
+   "achei que era mpox",
+   "deus me livre"
+  ]
+ }
+}

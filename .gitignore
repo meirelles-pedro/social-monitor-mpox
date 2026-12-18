@@ -1,0 +1,4 @@
+pipeline/in/
+__pycache__/
+*.pyc
+.DS_Store
