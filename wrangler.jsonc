@@ -1,0 +1,9 @@
+// Publicação no Cloudflare Workers como site estático (sem código de servidor).
+// O conteúdo publicado é só a pasta site/.
+{
+  "name": "social-monitor-mpox",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
