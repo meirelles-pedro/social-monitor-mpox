@@ -61,6 +61,7 @@ button{font:inherit;color:inherit}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--soft);font-weight:600}
 .share a,.share button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;min-height:36px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
 .share a:hover,.share button:hover{background:var(--ink);color:#fff}
+.share .stb{border-color:var(--mag);color:var(--ink)}.share .stb .d{width:8px;height:8px;border-radius:50%;background:var(--mag)}.share .stb:hover{background:var(--mag);color:#fff;border-color:var(--mag)}.share .stb:hover .d{background:#fff}
 
 /* grade */
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
@@ -336,7 +337,7 @@ button{font:inherit;color:inherit}
   </div>
   <div class="facts" id="facts"></div>
   <div class="share"><span>Compartilhe</span>
-    <a id="sh-x" target="_blank" rel="noopener">X</a><a id="sh-in" target="_blank" rel="noopener">LinkedIn</a><a id="sh-wa" target="_blank" rel="noopener">WhatsApp</a><button id="sh-copy">Copiar link</button>
+    <a id="sh-x" target="_blank" rel="noopener">X</a><a id="sh-in" target="_blank" rel="noopener">LinkedIn</a><a id="sh-wa" target="_blank" rel="noopener">WhatsApp</a><button id="sh-copy">Copiar link</button><button id="sh-story" class="stb"><span class="d" aria-hidden="true"></span>Imagem para stories</button>
   </div>
 </div></section>
 
@@ -418,7 +419,7 @@ button{font:inherit;color:inherit}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 {
-const SITE_URL='https://claude.ai/artifact/Nk4Ss4x3VdYWSqwRzpiquH';
+const SITE_URL='https://mpox.monitorsocial.workers.dev';
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('pt-BR');
 const pc=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
@@ -455,6 +456,38 @@ fetch('data/observatorio.json').then(r=>r.json()).then(D=>{
   $('sh-in').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SITE_URL);
   $('sh-wa').href='https://wa.me/?text='+encodeURIComponent(stxt+' '+SITE_URL);
   $('sh-copy').addEventListener('click',()=>navigator.clipboard.writeText(SITE_URL).then(()=>{$('sh-copy').textContent='Link copiado'},()=>{$('sh-copy').textContent=SITE_URL}));
+  // ---------- imagem para stories (gerada na hora, com os números do momento) ----------
+  async function storyPNG(){
+    await document.fonts.ready;
+    const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+    const INK='#0b1f2a',SOFT='#4a5a66',SEA='#00a5a8',MAG='#ff3d81',BG='#f5f6fa',P=96;
+    const M='"JetBrains Mono", monospace',F='Manrope, sans-serif';
+    c.fillStyle=BG;c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
+    c.fillStyle=MAG;c.beginPath();c.arc(P+9,272,9,0,7);c.fill();
+    c.fillStyle=INK;c.font=`800 34px ${F}`;c.fillText('mpox',P+34,284);const mw=c.measureText('mpox').width;
+    c.fillStyle=SOFT;c.font=`700 20px ${M}`;c.letterSpacing='3px';c.fillText('SOCIAL MONITOR',P+50+mw,282);c.letterSpacing='0px';
+    c.fillStyle=SOFT;c.font=`700 28px ${M}`;c.fillText(`ATUALIZADO EM ${K.atualizado.split(' ')[0]}`,P,420);
+    c.fillStyle=INK;c.font=`700 190px ${M}`;c.fillText(fmt(K.painel_total),P-8,610);
+    c.font=`700 60px ${F}`;['publicações sobre mpox','nas redes sociais brasileiras',`desde ${dd(S[0].d)}`].forEach((t,i)=>{c.fillStyle=i===2?'#007a7d':INK;c.fillText(t,P,720+i*74)});
+    const S14=S.slice(-14),top=1010,bot=1500,cw=W-2*P,gap=12,bw=(cw-gap*13)/14,mx=Math.max(d3.max(S14,d=>d.painel),K.media30);
+    c.fillStyle=SOFT;c.font=`700 26px ${M}`;c.fillText('ÚLTIMOS 14 DIAS',P,top-40);
+    S14.forEach((d,i)=>{const h=Math.max(6,d.painel/mx*(bot-top)),x=P+i*(bw+gap);c.globalAlpha=d.parcial?.5:1;c.fillStyle=(d.d>=low.d&&d.painel>=2000)?MAG:SEA;
+      c.beginPath();c.roundRect(x,bot-h,bw,h,[8,8,0,0]);c.fill();c.globalAlpha=1;
+      if((S14.length-1-i)%2===0){c.fillStyle=SOFT;c.font=`500 22px ${M}`;c.textAlign='center';c.fillText(d.parcial?'hoje':dd(d.d),x+bw/2,bot+42);c.textAlign='left'}});
+    const ym=bot-K.media30/mx*(bot-top);c.strokeStyle=INK;c.globalAlpha=.5;c.setLineDash([8,8]);c.lineWidth=3;c.beginPath();c.moveTo(P,ym);c.lineTo(W-P,ym);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+    c.fillStyle=SOFT;c.font=`600 26px ${F}`;c.fillText(`média de 30 dias: ${fmt(K.media30)}/dia`,P,ym-14);
+    c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.roundRect(P,1640-58,cw,96,48);c.fill();c.stroke();
+    c.fillStyle=MAG;c.beginPath();c.arc(P+44,1640-10,9,0,7);c.fill();
+    c.fillStyle=INK;c.font=`700 34px ${M}`;c.fillText('mpox.monitorsocial.workers.dev',P+72,1640);
+    return new Promise(r=>cv.toBlob(r,'image/png'));
+  }
+  $('sh-story').addEventListener('click',async()=>{
+    const b=$('sh-story'),lab=b.lastChild.textContent;b.lastChild.textContent='Gerando…';
+    try{const blob=await storyPNG(),file=new File([blob],'mpox-social-monitor.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+    }finally{b.lastChild.textContent=lab}
+  });
   const hs=d3.select('#hchart');
   function drawH(){
     const W=hs.node().clientWidth,H=300,m={t:56,r:10,b:40,l:10};hs.attr('viewBox',`0 0 ${W} ${H}`);hs.selectAll('*').remove();
