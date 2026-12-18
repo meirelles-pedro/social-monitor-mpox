@@ -2,7 +2,7 @@
 
 Este roteiro é seguido pela tarefa agendada do Claude, duas vezes por dia. Cada execução começa do zero, sem memória das anteriores, então tudo o que é preciso está aqui. O painel da Stilingue a usar (conta e universo) vem no texto da própria tarefa, e não fica neste repositório público.
 
-O site é estático (`site/`) e publicado pelo Cloudflare Pages a cada push na branch `main`. Atualizar o site = atualizar `site/data/observatorio.json` e fazer push.
+O site é estático (`site/`) e publicado pelo Cloudflare Workers (https://mpox.monitorsocial.workers.dev) a cada push na branch `main`. Atualizar o site = atualizar `site/data/observatorio.json` e fazer push.
 
 ## 0. Preparar
 
