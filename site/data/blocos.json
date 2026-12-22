@@ -20,20 +20,7 @@
      "Outras doenças e crises"
     ]
    },
-   "fatos": [
-    [
-     "~85%",
-     "das publicações de cobrança política falam de vacina"
-    ],
-    [
-     "~70%",
-     "da cobrança política também cita o Carnaval"
-    ],
-    [
-     "60%",
-     "das publicações de medo citam o Carnaval"
-    ]
-   ]
+   "fatos": []
   },
   {
    "id": "info",
@@ -50,21 +37,8 @@
     "Relato em primeira pessoa",
     "Conteúdo explicativo"
    ],
-   "fatos": [
-    [
-     "26%",
-     "das publicações sobre desinformação também falam de estigma LGBT+, contra cerca de 5% da conversa toda"
-    ],
-    [
-     "46%",
-     "das publicações sobre crianças tratam de casos e mortes"
-    ],
-    [
-     "~50%",
-     "das publicações sobre sintomas e transmissão falam de casos e mortes"
-    ]
-   ]
+   "fatos": []
   }
  ],
- "nota": "Blocos identificados pelo cruzamento dos assuntos: quanto dois assuntos aparecem na mesma publicação, comparado ao que se esperaria se fossem independentes. Período de 01/11 a 21/12/2026."
+ "nota": "Blocos identificados pelo cruzamento dos assuntos: quais aparecem juntos na mesma publicação com mais frequência do que se esperaria ao acaso. Análise feita em 21/12/2026 com as publicações desde 06/11; os blocos são revistos quando os assuntos mudam."
 }

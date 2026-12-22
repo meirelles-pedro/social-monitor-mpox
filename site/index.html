@@ -363,7 +363,7 @@ button{font:inherit;color:inherit}
 #rt-vol{display:block;width:100%;height:46px}
 #rt-sl{width:100%;margin:4px 0 0;accent-color:var(--ink)}
 .rtt{display:flex;justify-content:space-between;font-size:11px;color:var(--faint)}
-.rtk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.rtk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
 .rtk div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .rtk b{display:block;font:700 22px "JetBrains Mono"}.rtk span{font-size:12px;color:var(--soft)}
 </style>
@@ -408,6 +408,10 @@ button{font:inherit;color:inherit}
     </div>
 
     <div class="anchor" id="temas"><span class="n">02</span><h2>Sobre o que se fala</h2></div>
+    <div class="panel s12" id="blocos-p">
+      <div class="ph"><div class="hh"><h2>Dois blocos da conversa</h2><button class="info" type="button" aria-label="Sobre este dado" id="blocos-i">i</button></div><span class="sub">assuntos que costumam aparecer juntos na mesma publicação</span></div>
+      <div class="blocos" id="blocos"></div>
+    </div>
     <div class="panel s12">
       <div class="ph"><h2>Como os assuntos mudaram</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Medida"><button id="tm-rank" aria-pressed="true">Posição</button><button id="tm-vol" aria-pressed="false">Quantidade</button></div><div class="seg" role="group" aria-label="Período"><button id="tm-dia" aria-pressed="true">Por dia</button><button id="tm-sem" aria-pressed="false">Por semana</button></div></div></div>
       <div class="chips" id="tchips" role="group" aria-label="Assuntos exibidos"></div>
@@ -416,16 +420,12 @@ button{font:inherit;color:inherit}
       <svg id="bump" role="img" aria-label="Evolução dos assuntos"></svg>
     </div>
     <div class="panel s12">
-      <div class="ph"><h2>Do que se fala em cada assunto</h2><span class="sub">os cinco maiores aparecem abertos · clique nos outros para ler</span></div>
+      <div class="ph"><h2>Do que se fala em cada assunto</h2><span class="sub">% de todas as publicações desde 06/11 · os cinco maiores aparecem abertos</span></div>
       <div class="tqa" id="tqa"></div>
-    </div>
-    <div class="panel s12" id="blocos-p">
-      <div class="ph"><div class="hh"><h2>Dois blocos da conversa</h2><button class="info" type="button" aria-label="Sobre este dado" id="blocos-i">i</button></div><span class="sub">assuntos que costumam aparecer juntos na mesma publicação</span></div>
-      <div class="blocos" id="blocos"></div>
     </div>
     <p class="note s12" style="margin-top:-4px">Os assuntos são os temas configurados no painel da Stilingue, aplicados a todas as redes e incluindo retuítes. Uma publicação pode tratar de mais de um assunto. Eles medem do que se fala, não a opinião de quem publica. Os gráficos vão até o último dia completo.</p>
 
-    <div class="anchor" id="estados"><span class="n">03</span><h2>Em que estados se fala</h2></div>
+    <div class="anchor" id="estados"><span class="n">03</span><h2>Estados citados na conversa</h2></div>
     <div class="panel s12">
       <div class="ph"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><div class="hh"><h2>Menções a cada estado</h2><button class="info" type="button" aria-label="Sobre este dado" data-tip="Conta publicações que citam o nome do estado, a capital ou o gentílico (como “carioca” ou “soteropolitano”). É menção, não o lugar de onde a pessoa publica: uma notícia sobre vacinas enviadas a 18 estados conta para todos eles. A variação compara novembro inteiro com dezembro até a última atualização. O tipo de autor vem da Stilingue; perto de metade das publicações não tem autor identificado.">i</button></div><span class="sub" id="uf-sub">—</span></div>
         <div class="ufctl"><select id="uf-reg" aria-label="Região"><option value="BR">Brasil todo</option><option value="N">Norte</option><option value="NE">Nordeste</option><option value="CO">Centro-Oeste</option><option value="SE">Sudeste</option><option value="S">Sul</option></select><div class="seg ufrs" role="group" aria-label="Região"><button data-r="BR" aria-pressed="true">Brasil</button><button data-r="N" aria-pressed="false">Norte</button><button data-r="NE" aria-pressed="false">Nordeste</button><button data-r="CO" aria-pressed="false">Centro-Oeste</button><button data-r="SE" aria-pressed="false">Sudeste</button><button data-r="S" aria-pressed="false">Sul</button></div><div class="seg" role="group" aria-label="Período"><button data-p="tot" aria-pressed="true">Período todo</button><button data-p="nov" aria-pressed="false">Novembro</button><button data-p="dez" aria-pressed="false">Dezembro</button></div></div></div>
@@ -436,22 +436,22 @@ button{font:inherit;color:inherit}
     </div>
 
     <div class="anchor" id="rede"><span class="n">04</span><h2>Quem conversa com quem no X</h2></div>
-    <div class="panel s8">
+    <div class="panel s8" hidden>
       <div class="ph"><h2>Quem interage com quem</h2><span class="sub">cada ponto é uma conta · cada linha, um retuíte ou uma menção entre duas contas</span></div>
       <div id="netwrap"><canvas id="net" aria-label="Rede de interações sobre mpox no X"></canvas><div class="netinfo" id="netinfo"></div></div>
       <p class="note">As <span class="num" id="net-show">—</span> contas mais conectadas, de <span class="num" id="net-n">—</span> contas e <span class="num" id="net-e">—</span> interações. Só perfis públicos aparecem pelo nome. A rede cobre as publicações no X de 01/11 a 17/12/2026.</p>
     </div>
-    <div class="s4 groups" id="groups"></div>
-    <div class="panel s12" id="rt">
+    <div class="panel s8" id="rt">
       <div class="ph"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><div class="hh"><h2>A rede ao longo do tempo</h2><button class="info" type="button" aria-label="Sobre este dado" data-tip="Mesmo mapa do período inteiro: cada ponto é uma conta (as cerca de 1.600 mais conectadas). A cada dia acendem as contas e ligações dos três dias anteriores; as métricas abaixo usam todas as contas e interações desses três dias. Só perfis públicos aparecem pelo nome.">i</button></div><span class="sub" id="rt-date">—</span></div>
         <label class="rtx"><input type="checkbox" id="rt-cross"> realçar ligações entre grupos</label></div>
-      <p class="sub" style="margin:-4px 0 8px">Aperte o play para ver a rede dia a dia.</p>
+      <p class="sub" style="margin:-4px 0 8px">Cada ponto é uma conta; cada linha, um retuíte ou menção. Aperte o play para ver a rede dia a dia.</p>
       <div class="rtwrap"><canvas id="rt-cv" aria-label="Rede de interações no X ao longo do tempo"></canvas></div>
       <div class="rtp"><button id="rt-play" aria-label="Reproduzir">▶</button><div><canvas id="rt-vol" aria-hidden="true"></canvas><input type="range" id="rt-sl" min="0" max="0" value="0" aria-label="Dia"><div class="rtt" id="rt-ticks"></div></div></div>
       <div class="rtk" id="rt-k"></div>
       <p class="note">Atualização semanal · última em <span id="rt-at">—</span></p>
     </div>
 
+    <div class="s4 groups" id="groups"></div>
     <div class="anchor" id="perfis"><span class="n">05</span><h2>Perfis em destaque</h2></div>
     <div class="panel s12">
       <div class="ph"><h2>Perfis públicos que movimentaram a conversa</h2><span class="sub">autoridades, instituições, imprensa, páginas de notícia e figuras públicas · sem ordem de ranking</span></div>
@@ -828,7 +828,7 @@ document.addEventListener('scroll',()=>{if(document.querySelector('.info[aria-ex
 // ---------- blocos ----------
 fetch('data/blocos.json').then(r=>r.json()).then(B=>{
   const tg=L=>`<div class="tg">${L.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
-  $('blocos').innerHTML=B.blocos.map(b=>`<div class="bl"><h3>${esc(b.nome)}</h3><p>${esc(b.desc)}</p>${tg(b.temas)}${b.ramo?`<div class="ramo"><b>${esc(b.ramo.nome)}</b><p>${esc(b.ramo.desc)}</p>${tg(b.ramo.temas)}</div>`:''}<div class="ft">${b.fatos.map(([v,t])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div></div>`).join('');
+  $('blocos').innerHTML=B.blocos.map(b=>`<div class="bl"><h3>${esc(b.nome)}</h3><p>${esc(b.desc)}</p>${tg(b.temas)}${b.ramo?`<div class="ramo"><b>${esc(b.ramo.nome)}</b><p>${esc(b.ramo.desc)}</p>${tg(b.ramo.temas)}</div>`:''}${(b.fatos||[]).length?`<div class="ft">${b.fatos.map(([v,t])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:''}</div>`).join('');
   $('blocos-i').dataset.tip=B.nota;
 }).catch(()=>{$('blocos-p').hidden=true});
 
@@ -863,6 +863,8 @@ fetch('data/rede_tempo.json').then(r=>r.json()).then(T=>{
   const gc=g=>css('--g-'+g)||'#c3c9d2';
   const cv=$('rt-cv'),vol=$('rt-vol'),sl=$('rt-sl'),S=T.semanas,N=T.nodes;
   let day=Math.max(0,S.findIndex(s=>s.sem==='16/12')),timer=null,geo=null;
+  const gsel=()=>{const b=document.querySelector('#groups .gr[aria-expanded="true"], #groups .gbar [aria-pressed="true"]');return b?b.dataset.g:null};
+  $('groups').addEventListener('click',()=>draw());
   $('rt-at').textContent=T.atualizado;sl.max=S.length-1;
   $('rt-ticks').innerHTML=[0,Math.round(S.length/3),Math.round(2*S.length/3),S.length-1].map(i=>`<span>${esc(S[i].sem)}</span>`).join('');
   const on=(ws,d)=>ws.some(w=>w>=d-2&&w<=d);
@@ -871,14 +873,14 @@ fetch('data/rede_tempo.json').then(r=>r.json()).then(T=>{
     const g=cv.getContext('2d'),dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
     cv.width=w*dpr;cv.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
     const pad=24,sx=x=>pad+(x-x0)/(x1-x0)*(w-2*pad),sy=y=>pad+(y-y0)/(y1-y0)*(h-2*pad),rad=n=>Math.min(n.r,16);
-    const act=N.map(n=>on(n.w,day)),cross=$('rt-cross').checked,faint=css('--faint'),line=css('--line');
+    const act=N.map(n=>on(n.w,day)),G1=gsel(),cross=$('rt-cross').checked,faint=css('--faint'),line=css('--line');
     g.lineWidth=.55;
-    for(const [a,b,ws] of T.edges){if(!on(ws,day))continue;const A=N[a],B=N[b],same=A.g===B.g;
+    for(const [a,b,ws] of T.edges){if(!on(ws,day))continue;const A=N[a],B=N[b],same=A.g===B.g;if(G1&&A.g!==G1&&B.g!==G1)continue;
       if(cross){g.strokeStyle=same?line:css('--mag');g.globalAlpha=same?.5:.5}else{g.strokeStyle=same?gc(A.g):faint;g.globalAlpha=.32}
       g.beginPath();g.moveTo(sx(A.x),sy(A.y));g.lineTo(sx(B.x),sy(B.y));g.stroke()}
-    N.map((n,i)=>i).sort((i,j)=>(act[i]-act[j])||(N[i].r-N[j].r)).forEach(i=>{const n=N[i];g.globalAlpha=act[i]?.95:.7;g.fillStyle=act[i]?gc(n.g):line;g.beginPath();g.arc(sx(n.x),sy(n.y),act[i]?rad(n):Math.max(1,rad(n)*.55),0,7);g.fill()});
+    N.map((n,i)=>i).sort((i,j)=>(act[i]-act[j])||(N[i].r-N[j].r)).forEach(i=>{const n=N[i];const dim=G1&&n.g!==G1;g.globalAlpha=act[i]?(dim?.15:.95):.7;g.fillStyle=act[i]?gc(n.g):line;g.beginPath();g.arc(sx(n.x),sy(n.y),act[i]?rad(n):Math.max(1,rad(n)*.55),0,7);g.fill()});
     g.globalAlpha=1;g.font='700 11px Manrope';g.textAlign='center';const placed=[];
-    N.filter((n,i)=>n.l&&act[i]).sort((a,b)=>b.r-a.r).forEach(n=>{const t=n.l.replace(/ \(.*\)/,''),tw=g.measureText(t).width,X=sx(n.x),y=sy(n.y)-rad(n)-5;const bx=[X-tw/2-4,y-11,X+tw/2+4,y+4];
+    N.filter((n,i)=>n.l&&act[i]&&(!G1||n.g===G1)).sort((a,b)=>b.r-a.r).forEach(n=>{const t=n.l.replace(/ \(.*\)/,''),tw=g.measureText(t).width,X=sx(n.x),y=sy(n.y)-rad(n)-5;const bx=[X-tw/2-4,y-11,X+tw/2+4,y+4];
       if(placed.some(b=>bx[0]<b[2]&&bx[2]>b[0]&&bx[1]<b[3]&&bx[3]>b[1]))return;placed.push(bx);g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.roundRect(bx[0],bx[1],bx[2]-bx[0],bx[3]-bx[1],4);g.fill();g.fillStyle=css('--ink');g.fillText(t,X,y)});
     geo={sx,sy,act};
   }
