@@ -83,7 +83,7 @@
   ]
  },
  "Tentativa de vacinação (relatos)": {
-  "desc": "Pessoas contando que tentaram se vacinar e não conseguiram, encontraram o posto sem doses ou ficaram fora dos grupos prioritários, e também quem comemora ter tomado a vacina.",
+  "desc": "Pessoas contando que tentaram se vacinar e não conseguiram, encontraram o posto sem doses ou ficaram fora dos grupos prioritários, e também quem comemora ter tomado a vacina. Repercussões de falas de celebridades ficam em Celebridades, não aqui.",
   "termos": [
    "tentei me vacinar",
    "tentar me vacinar",
@@ -164,7 +164,7 @@
   ]
  },
  "Crianças": {
-  "desc": "Casos de mpox em crianças, como os registrados no estado do Rio e a suspeita em uma escola de Niterói, e orientações a pais e responsáveis.",
+  "desc": "Casos de mpox em crianças, como os registrados no estado do Rio e a suspeita em uma escola de Niterói, e orientações a pais e responsáveis. Inclui também gestantes e bebês.",
   "termos": [
    "em crianças",
    "nas crianças",
@@ -184,6 +184,29 @@
    "será que é mpox",
    "achei que era mpox",
    "deus me livre"
+  ]
+ },
+ "Outras doenças e crises": {
+  "desc": "Mpox citada no meio de outras doenças e crises do fim do ano: covid, dengue, sarampo, sarna humana, El Niño. Inclui a \"lista do caos\" que viralizou no Rio. É ansiedade com tudo ao mesmo tempo, e quase não fala de Carnaval.",
+  "termos": [
+   "dengue",
+   "sarampo",
+   "sarna",
+   "escabiose",
+   "meningite",
+   "coqueluche",
+   "el niño"
+  ]
+ },
+ "Conteúdo explicativo": {
+  "desc": "Textos que explicam o que é a mpox, quais os sintomas, como se transmite e como se prevenir. Vem sobretudo de portais, secretarias de saúde e páginas de notícia.",
+  "termos": [
+   "doença infecciosa",
+   "o que é a mpox",
+   "principais sintomas",
+   "formas de transmissão",
+   "como se prevenir",
+   "como se proteger"
   ]
  }
 }

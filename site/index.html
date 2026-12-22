@@ -323,6 +323,49 @@ button{font:inherit;color:inherit}
 .cite p{flex:1 1 420px;font:11px "JetBrains Mono"}
 .cite button{background:none;border:1px solid #c5c9d3;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;min-height:32px}
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:22px}
+
+/* blocos */
+.blocos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:800px){.blocos{grid-template-columns:minmax(0,1fr)}}
+.bl{border:1.5px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.bl h3{margin:0;font-size:18px}.bl p{margin:0;font-size:14px;color:var(--soft)}
+.bl .tg{display:flex;flex-wrap:wrap;gap:6px}.bl .tg span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg)}
+.bl .ramo{border-top:1px dashed var(--line);padding-top:10px}
+.bl .ramo b{font-size:13px}
+.bl .ft{display:grid;gap:8px}.bl .ft div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline;font-size:13px;color:var(--soft)}
+.bl .ft b{font:700 20px "JetBrains Mono";color:var(--ink)}
+/* estados */
+.ufleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--soft);margin-bottom:8px;align-items:center}
+.ufleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ufleg .ufh{margin-left:auto;font-weight:700}
+.ufs{display:grid;gap:6px}
+.hh{display:flex;align-items:center;gap:6px}
+.info{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--faint);font:600 11px/1 Manrope,system-ui,sans-serif;cursor:help;padding:0;display:inline-grid;place-items:center;flex:none}
+.info:hover,.info:focus-visible,.info[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
+.tip{max-width:340px}
+.ufctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#uf-reg{display:none;font:600 13px Manrope,system-ui,sans-serif;border:1px solid var(--ink);border-radius:10px;padding:7px 10px;background:#fff;color:var(--ink)}
+@media(max-width:760px){.ufrs{display:none}#uf-reg{display:block}}
+.ufr{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:12px;align-items:center;font-size:13px}
+.ufr .bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:transparent}
+.ufr .bar i{display:block;height:100%}
+.ufr .n{font:600 12px "JetBrains Mono";text-align:right;color:var(--soft)}
+.ufr .n b{color:var(--ink)}
+.up{color:var(--mag)!important}
+@media(max-width:640px){.ufr{grid-template-columns:minmax(0,1fr) auto;row-gap:3px;font-size:12px;margin-bottom:4px}.ufr .bar{grid-column:1/-1;grid-row:2}.ufr .n{font-size:11px}}
+.ufmore{margin-top:10px;border:1.5px solid var(--ink);background:#fff;border-radius:9px;padding:6px 14px;font-weight:700;font-size:12px;cursor:pointer;min-height:34px}
+/* rede no tempo */
+.rtx{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--soft);cursor:pointer;min-height:34px}
+.rtwrap{position:relative;border-radius:12px;background:var(--bg)}
+#rt-cv{display:block;width:100%;height:min(70vh,640px)}
+.rtp{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:end;margin-top:12px}
+#rt-play{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:16px;cursor:pointer}
+#rt-vol{display:block;width:100%;height:46px}
+#rt-sl{width:100%;margin:4px 0 0;accent-color:var(--ink)}
+.rtt{display:flex;justify-content:space-between;font-size:11px;color:var(--faint)}
+.rtk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.rtk div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rtk b{display:block;font:700 22px "JetBrains Mono"}.rtk span{font-size:12px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -330,7 +373,7 @@ button{font:inherit;color:inherit}
 <a class="topban" href="#pesquisa"><span class="tb-k">Para pesquisadores</span><span class="tb-l">Os dados deste monitor estão disponíveis para pesquisa acadêmica. Saiba como solicitar</span><span class="tb-s">Pesquisador? Os dados estão disponíveis</span><span aria-hidden="true">→</span></a>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="pulse" aria-hidden="true"></span><span class="bm">mpox</span><span class="bs">social monitor</span></div>
-  <nav><a href="#volume">Quanto se fala</a><a href="#temas">Assuntos</a><a href="#rede">Quem conversa</a><a href="#perfis">Perfis</a><a href="#informe">Informe-se</a><a href="#apendice">Metodologia</a></nav>
+  <nav><a href="#volume">Quanto se fala</a><a href="#temas">Assuntos</a><a href="#estados">Estados</a><a href="#rede">Quem conversa</a><a href="#perfis">Perfis</a><a href="#informe">Informe-se</a><a href="#apendice">Metodologia</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -376,17 +419,40 @@ button{font:inherit;color:inherit}
       <div class="ph"><h2>Do que se fala em cada assunto</h2><span class="sub">os cinco maiores aparecem abertos · clique nos outros para ler</span></div>
       <div class="tqa" id="tqa"></div>
     </div>
+    <div class="panel s12" id="blocos-p">
+      <div class="ph"><div class="hh"><h2>Dois blocos da conversa</h2><button class="info" type="button" aria-label="Sobre este dado" id="blocos-i">i</button></div><span class="sub">assuntos que costumam aparecer juntos na mesma publicação</span></div>
+      <div class="blocos" id="blocos"></div>
+    </div>
     <p class="note s12" style="margin-top:-4px">Os assuntos são os temas configurados no painel da Stilingue, aplicados a todas as redes e incluindo retuítes. Uma publicação pode tratar de mais de um assunto. Eles medem do que se fala, não a opinião de quem publica. Os gráficos vão até o último dia completo.</p>
 
-    <div class="anchor" id="rede"><span class="n">03</span><h2>Quem conversa com quem no X</h2></div>
+    <div class="anchor" id="estados"><span class="n">03</span><h2>Em que estados se fala</h2></div>
+    <div class="panel s12">
+      <div class="ph"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><div class="hh"><h2>Menções a cada estado</h2><button class="info" type="button" aria-label="Sobre este dado" data-tip="Conta publicações que citam o nome do estado, a capital ou o gentílico (como “carioca” ou “soteropolitano”). É menção, não o lugar de onde a pessoa publica: uma notícia sobre vacinas enviadas a 18 estados conta para todos eles. A variação compara novembro inteiro com dezembro até a última atualização. O tipo de autor vem da Stilingue; perto de metade das publicações não tem autor identificado.">i</button></div><span class="sub" id="uf-sub">—</span></div>
+        <div class="ufctl"><select id="uf-reg" aria-label="Região"><option value="BR">Brasil todo</option><option value="N">Norte</option><option value="NE">Nordeste</option><option value="CO">Centro-Oeste</option><option value="SE">Sudeste</option><option value="S">Sul</option></select><div class="seg ufrs" role="group" aria-label="Região"><button data-r="BR" aria-pressed="true">Brasil</button><button data-r="N" aria-pressed="false">Norte</button><button data-r="NE" aria-pressed="false">Nordeste</button><button data-r="CO" aria-pressed="false">Centro-Oeste</button><button data-r="SE" aria-pressed="false">Sudeste</button><button data-r="S" aria-pressed="false">Sul</button></div><div class="seg" role="group" aria-label="Período"><button data-p="tot" aria-pressed="true">Período todo</button><button data-p="nov" aria-pressed="false">Novembro</button><button data-p="dez" aria-pressed="false">Dezembro</button></div></div></div>
+      <div class="ufleg"><span><i style="background:var(--vio)"></i>imprensa e instituições</span><span><i style="background:var(--sea)"></i>pessoas</span><span><i style="background:var(--line)"></i>autor não identificado</span><span class="ufh">nov → dez</span></div>
+      <div class="ufs" id="ufs"></div>
+      <button class="ufmore" id="uf-more">Ver todos os estados</button>
+      <p class="note">Atualização semanal · última em <span id="uf-at">—</span></p>
+    </div>
+
+    <div class="anchor" id="rede"><span class="n">04</span><h2>Quem conversa com quem no X</h2></div>
     <div class="panel s8">
       <div class="ph"><h2>Quem interage com quem</h2><span class="sub">cada ponto é uma conta · cada linha, um retuíte ou uma menção entre duas contas</span></div>
       <div id="netwrap"><canvas id="net" aria-label="Rede de interações sobre mpox no X"></canvas><div class="netinfo" id="netinfo"></div></div>
       <p class="note">As <span class="num" id="net-show">—</span> contas mais conectadas, de <span class="num" id="net-n">—</span> contas e <span class="num" id="net-e">—</span> interações. Só perfis públicos aparecem pelo nome. A rede cobre as publicações no X de 01/11 a 17/12/2026.</p>
     </div>
     <div class="s4 groups" id="groups"></div>
+    <div class="panel s12" id="rt">
+      <div class="ph"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><div class="hh"><h2>A rede ao longo do tempo</h2><button class="info" type="button" aria-label="Sobre este dado" data-tip="Mesmo mapa do período inteiro: cada ponto é uma conta (as cerca de 1.600 mais conectadas). A cada dia acendem as contas e ligações dos três dias anteriores; as métricas abaixo usam todas as contas e interações desses três dias. Só perfis públicos aparecem pelo nome.">i</button></div><span class="sub" id="rt-date">—</span></div>
+        <label class="rtx"><input type="checkbox" id="rt-cross"> realçar ligações entre grupos</label></div>
+      <p class="sub" style="margin:-4px 0 8px">Aperte o play para ver a rede dia a dia.</p>
+      <div class="rtwrap"><canvas id="rt-cv" aria-label="Rede de interações no X ao longo do tempo"></canvas></div>
+      <div class="rtp"><button id="rt-play" aria-label="Reproduzir">▶</button><div><canvas id="rt-vol" aria-hidden="true"></canvas><input type="range" id="rt-sl" min="0" max="0" value="0" aria-label="Dia"><div class="rtt" id="rt-ticks"></div></div></div>
+      <div class="rtk" id="rt-k"></div>
+      <p class="note">Atualização semanal · última em <span id="rt-at">—</span></p>
+    </div>
 
-    <div class="anchor" id="perfis"><span class="n">04</span><h2>Perfis em destaque</h2></div>
+    <div class="anchor" id="perfis"><span class="n">05</span><h2>Perfis em destaque</h2></div>
     <div class="panel s12">
       <div class="ph"><h2>Perfis públicos que movimentaram a conversa</h2><span class="sub">autoridades, instituições, imprensa, páginas de notícia e figuras públicas · sem ordem de ranking</span></div>
       <div class="chips" id="pfilter" role="group" aria-label="Filtrar perfis por grupo"></div>
@@ -394,7 +460,7 @@ button{font:inherit;color:inherit}
       <p class="note">Perfis de pessoas comuns não são identificados, mesmo quando muito repassados. Papéis vêm das métricas da rede, entre as 40 contas com maior valor em cada uma: <i>muito repassado ou citado</i> (grau de entrada), <i>central</i> (PageRank) e <i>ponte</i> (intermediação).</p>
     </div>
 
-    <div class="anchor" id="informe"><span class="n">05</span><h2>Informe-se bem</h2></div>
+    <div class="anchor" id="informe"><span class="n">06</span><h2>Informe-se bem</h2></div>
     <div class="s12">
       <p class="lead">No meio de tanta publicação, vale saber onde está a informação confiável. Estas são publicações de instituições de saúde, profissionais e checadores que circularam no período e ajudam a entender transmissão, sintomas, vacina e desinformação.</p>
       <div class="car"><button class="cnav prev" id="e-prev" aria-label="Anteriores">←</button><div class="egrid" id="egrid" tabindex="0" aria-label="Publicações recomendadas, role para o lado"></div><button class="cnav next" id="e-next" aria-label="Próximas">→</button></div>
@@ -412,8 +478,8 @@ button{font:inherit;color:inherit}
   <div class="acols">
     <div><h3>Fonte e coleta</h3><p>Painel de social listening da Stilingue (Blip) que coleta publicações com "mpox", "m pox", "monkeypox", "monkey pox" e "varíola dos macacos" em X, Instagram, Facebook (páginas públicas), YouTube, portais e blogs. Coleta efetiva desde 06/11/2026.</p></div>
     <div><h3>Processamento</h3><p>Dados consultados e processados por um agente de IA (Claude) por meio do MCP da Stilingue. A quebra diária por canal é proporcional à contagem por canal do painel, ajustada ao total diário do gráfico de volume.</p></div>
-    <div><h3>Assuntos (temas)</h3><p>15 temas definidos por termos e expressões, validados por leitura manual de mais de 1.200 publicações antes de serem aplicados no painel. Contam todas as redes e incluem retuítes, por isso refletem também o que foi mais repassado.</p></div>
-    <div><h3>Rede</h3><p>51 mil tuítes extraídos via MCP. Retuítes e menções viram ligações entre contas (menções ao @grok excluídas). Grupos por modularidade (Louvain), nomeados a partir da leitura das publicações; centralidade por PageRank e intermediação.</p></div>
+    <div><h3>Assuntos (temas)</h3><p>Temas definidos por termos e expressões, validados por leitura manual de mais de 1.200 publicações antes de serem aplicados no painel e revisados em 21/12/2026 com uma amostra de 7,5 mil publicações (quando assuntos passaram a ser dominados por um único post viral, como a fala de uma celebridade, os termos foram ajustados). Menções a estados usam um tema por estado (nome, capital e gentílico, evitando siglas e nomes ambíguos). Contam todas as redes e incluem retuítes, por isso refletem também o que foi mais repassado.</p></div>
+    <div><h3>Rede</h3><p>51 mil tuítes extraídos via MCP. Retuítes e menções viram ligações entre contas (menções ao @grok excluídas). Grupos por modularidade (Louvain), nomeados a partir da leitura das publicações; centralidade por PageRank e intermediação. A rede ao longo do tempo usa um único layout do período inteiro e mostra, a cada dia, as interações dos três dias anteriores; a partir de 18/12, os tuítes vêm de uma nova extração, e os grupos das contas novas foram atribuídos de forma semiautomática.</p></div>
     <div><h3>Amostra</h3><p>A coleta do X usa a API padrão, que é amostral. Os números indicam tamanho relativo e tendência, não o total de publicações existentes.</p></div>
     <div><h3>Privacidade</h3><p>Só números agregados são publicados. Perfis de pessoas comuns não são identificados, e publicações que expõem o diagnóstico de pessoas comuns ficam de fora, mesmo quando noticiadas. Perfis públicos foram atribuídos manualmente ao grupo da rede que corresponde ao seu tipo. Pedidos de correção ou remoção podem ser feitos pelo contato do autor.</p></div>
     <div><h3>Atualização</h3><p>Duas vezes por dia, uma rotina consulta o painel, recalcula os indicadores dos últimos três dias e atualiza esta página.</p></div>
@@ -739,6 +805,106 @@ fetch('data/observatorio.json').then(r=>r.json()).then(D=>{
 
   $('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('citetxt').textContent).then(()=>{$('copy').textContent='Copiada'},()=>{$('copy').textContent='Selecione o texto'})});
 }).catch(()=>{document.querySelector('.hero .wrap').insertAdjacentHTML('beforeend','<p style="color:var(--cor)">Não foi possível carregar os dados.</p>')});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const pc=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- botões de informação ----------
+document.addEventListener('pointerover',e=>{const b=e.target.closest('.info');if(b&&b.dataset.tip&&e.pointerType==='mouse')showTip(e,esc(b.dataset.tip))});
+document.addEventListener('pointerout',e=>{if(e.target.closest('.info')&&e.pointerType==='mouse')hideTip()});
+document.addEventListener('click',e=>{const b=e.target.closest('.info');if(!b){if(document.querySelector('.info[aria-expanded="true"]')){document.querySelectorAll('.info').forEach(x=>x.setAttribute('aria-expanded','false'));hideTip()}return}
+  const open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.info').forEach(x=>x.setAttribute('aria-expanded','false'));if(!open){hideTip();return}
+  b.setAttribute('aria-expanded','true');const r=b.getBoundingClientRect();showTip({clientX:r.left+r.width/2,clientY:r.bottom+16+Math.min(260,0)},esc(b.dataset.tip));
+  const t=$('tip');t.style.top=(r.bottom+8)+'px'});
+document.addEventListener('scroll',()=>{if(document.querySelector('.info[aria-expanded="true"]')){document.querySelectorAll('.info').forEach(x=>x.setAttribute('aria-expanded','false'));hideTip()}},{passive:true});
+
+// ---------- blocos ----------
+fetch('data/blocos.json').then(r=>r.json()).then(B=>{
+  const tg=L=>`<div class="tg">${L.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+  $('blocos').innerHTML=B.blocos.map(b=>`<div class="bl"><h3>${esc(b.nome)}</h3><p>${esc(b.desc)}</p>${tg(b.temas)}${b.ramo?`<div class="ramo"><b>${esc(b.ramo.nome)}</b><p>${esc(b.ramo.desc)}</p>${tg(b.ramo.temas)}</div>`:''}<div class="ft">${b.fatos.map(([v,t])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div></div>`).join('');
+  $('blocos-i').dataset.tip=B.nota;
+}).catch(()=>{$('blocos-p').hidden=true});
+
+// ---------- estados ----------
+fetch('data/estados.json').then(r=>r.json()).then(U=>{
+  const RG={N:'AC AM AP PA RO RR TO',NE:'AL BA CE MA PB PE PI RN SE',CO:'DF GO MS MT',SE:'ES MG RJ SP',S:'PR RS SC'},RN={BR:'',N:'Norte',NE:'Nordeste',CO:'Centro-Oeste',SE:'Sudeste',S:'Sul'};
+  let per='tot',all=false,reg='BR';const L0=U.estados;let L=L0;
+  $('uf-at').textContent=U.atualizado;
+  const parts=(e,p)=>{const a=e.autores;if(p==='nov')return a.nov;if(p==='dez')return a.dez;return{imprensa:a.nov.imprensa+a.dez.imprensa,pessoas:a.nov.pessoas+a.dez.pessoas,nid:a.nov.nid+a.dez.nid}};
+  const val=(e,p)=>p==='nov'?e.nov:p==='dez'?e.dez:e.total;
+  function draw(){
+    L=reg==='BR'?L0:L0.filter(e=>RG[reg].split(' ').includes(e.uf));
+    const rows=[...L].sort((a,b)=>val(b,per)-val(a,per)),show=all||reg!=='BR'?rows:rows.slice(0,12),mx=val(rows[0],per);
+    const tot=L.reduce((s,e)=>s+val(e,per),0);
+    $('uf-sub').textContent=`${reg!=='BR'?RN[reg]+' · ':''}${fmt(tot)} menções · ${per==='tot'?U.periodo:per==='nov'?'novembro':'dezembro (até '+U.atualizado.slice(0,5)+')'}`;
+    $('ufs').innerHTML=show.map(e=>{const v=val(e,per),P=parts(e,per),s=P.imprensa+P.pessoas+P.nid||1,w=100*v/mx;
+      const ch=e.nov?Math.round(100*(e.dez/e.nov-1)):null;
+      return `<div class="ufr" title="${esc(e.nome)}: ${fmt(P.imprensa)} de imprensa e instituições, ${fmt(P.pessoas)} de pessoas, ${fmt(P.nid)} sem autor identificado"><span>${esc(e.nome)}</span><div class="bar" style="width:${Math.max(w,1.5)}%"><i style="width:${100*P.imprensa/s}%;background:var(--vio)"></i><i style="width:${100*P.pessoas/s}%;background:var(--sea)"></i><i style="width:${100*P.nid/s}%;background:var(--line)"></i></div><span class="n"><b>${fmt(v)}</b> · ${fmt(e.nov)} → ${fmt(e.dez)}${ch!==null?` <span class="${ch>0?'up':''}">(${ch>0?'+':''}${ch}%)</span>`:''}</span></div>`}).join('');
+    $('uf-more').hidden=reg!=='BR';$('uf-more').textContent=all?'Ver só os 12 maiores':'Ver todos os estados';
+    document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===reg));$('uf-reg').value=reg;
+  }
+  document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{per=b.dataset.p;draw()}));
+  document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{reg=b.dataset.r;draw()}));
+  $('uf-reg').addEventListener('change',e=>{reg=e.target.value;draw()});
+  $('uf-more').addEventListener('click',()=>{all=!all;draw()});
+  draw();
+});
+
+// ---------- rede no tempo ----------
+fetch('data/rede_tempo.json').then(r=>r.json()).then(T=>{
+  const GN={carnaval:'Carnaval, humor e ansiedade',pop:'Notícia pop e celebridades',oposicao:'Crítica ao governo federal',defesa:'Defesa do governo e explicação',autoridades:'Autoridades e cobrança direta',imprensa:'Imprensa',outros:'Outros'};
+  const gc=g=>css('--g-'+g)||'#c3c9d2';
+  const cv=$('rt-cv'),vol=$('rt-vol'),sl=$('rt-sl'),S=T.semanas,N=T.nodes;
+  let day=Math.max(0,S.findIndex(s=>s.sem==='16/12')),timer=null,geo=null;
+  $('rt-at').textContent=T.atualizado;sl.max=S.length-1;
+  $('rt-ticks').innerHTML=[0,Math.round(S.length/3),Math.round(2*S.length/3),S.length-1].map(i=>`<span>${esc(S[i].sem)}</span>`).join('');
+  const on=(ws,d)=>ws.some(w=>w>=d-2&&w<=d);
+  const xs=N.map(n=>n.x),ys=N.map(n=>n.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  function draw(){
+    const g=cv.getContext('2d'),dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+    cv.width=w*dpr;cv.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const pad=24,sx=x=>pad+(x-x0)/(x1-x0)*(w-2*pad),sy=y=>pad+(y-y0)/(y1-y0)*(h-2*pad),rad=n=>Math.min(n.r,16);
+    const act=N.map(n=>on(n.w,day)),cross=$('rt-cross').checked,faint=css('--faint'),line=css('--line');
+    g.lineWidth=.55;
+    for(const [a,b,ws] of T.edges){if(!on(ws,day))continue;const A=N[a],B=N[b],same=A.g===B.g;
+      if(cross){g.strokeStyle=same?line:css('--mag');g.globalAlpha=same?.5:.5}else{g.strokeStyle=same?gc(A.g):faint;g.globalAlpha=.32}
+      g.beginPath();g.moveTo(sx(A.x),sy(A.y));g.lineTo(sx(B.x),sy(B.y));g.stroke()}
+    N.map((n,i)=>i).sort((i,j)=>(act[i]-act[j])||(N[i].r-N[j].r)).forEach(i=>{const n=N[i];g.globalAlpha=act[i]?.95:.7;g.fillStyle=act[i]?gc(n.g):line;g.beginPath();g.arc(sx(n.x),sy(n.y),act[i]?rad(n):Math.max(1,rad(n)*.55),0,7);g.fill()});
+    g.globalAlpha=1;g.font='700 11px Manrope';g.textAlign='center';const placed=[];
+    N.filter((n,i)=>n.l&&act[i]).sort((a,b)=>b.r-a.r).forEach(n=>{const t=n.l.replace(/ \(.*\)/,''),tw=g.measureText(t).width,X=sx(n.x),y=sy(n.y)-rad(n)-5;const bx=[X-tw/2-4,y-11,X+tw/2+4,y+4];
+      if(placed.some(b=>bx[0]<b[2]&&bx[2]>b[0]&&bx[1]<b[3]&&bx[3]>b[1]))return;placed.push(bx);g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.roundRect(bx[0],bx[1],bx[2]-bx[0],bx[3]-bx[1],4);g.fill();g.fillStyle=css('--ink');g.fillText(t,X,y)});
+    geo={sx,sy,act};
+  }
+  function drawVol(){
+    const g=vol.getContext('2d'),dpr=devicePixelRatio||1,w=vol.clientWidth,h=vol.clientHeight;if(!w)return;
+    vol.width=w*dpr;vol.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const mx=Math.max(...S.map(s=>s.dia)),bw=w/S.length;
+    S.forEach((s,i)=>{const bh=Math.max(1,Math.sqrt(s.dia/mx)*(h-4));g.fillStyle=(i>=day-2&&i<=day)?css('--mag'):css('--line');g.fillRect(i*bw+1,h-bh,Math.max(1,bw-2),bh)});
+  }
+  function frame(){
+    const s=S[day];$('rt-date').textContent=`${s.ini} a ${s.sem} · ${fmt(s.dia)} tuítes em ${s.sem}`;
+    $('rt-k').innerHTML=[[fmt(s.contas),'contas interagindo nos três dias'],[pc(s.gigante),'delas na mesma rede conectada'],[pc(s.cross),'das interações ligam grupos diferentes'],[s.rt+'%','dos tuítes são retuítes']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+    sl.value=day;draw();drawVol();
+  }
+  const stop=()=>{clearInterval(timer);timer=null;$('rt-play').textContent='▶';$('rt-play').setAttribute('aria-label','Reproduzir')};
+  $('rt-play').addEventListener('click',()=>{if(timer){stop();return}if(day>=S.length-1)day=0;$('rt-play').textContent='❚❚';$('rt-play').setAttribute('aria-label','Pausar');timer=setInterval(()=>{if(day>=S.length-1){stop();return}day++;frame()},reduce?1200:650)});
+  sl.addEventListener('input',()=>{stop();day=+sl.value;frame()});
+  $('rt-cross').addEventListener('change',draw);
+  const tip=$('tip');
+  cv.addEventListener('pointermove',e=>{if(!geo)return;const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let best=null,bd=144;
+    N.forEach((n,i)=>{if(!geo.act[i])return;const d=(geo.sx(n.x)-mx)**2+(geo.sy(n.y)-my)**2;if(d<bd){bd=d;best=n}});
+    if(!best){tip.style.opacity=0;return}tip.innerHTML=`<b>${esc(best.l||'Perfil pessoal')}</b><br>${esc(GN[best.g]||'')}`;tip.style.opacity=1;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-40)+'px'});
+  cv.addEventListener('pointerleave',()=>{tip.style.opacity=0});
+  new ResizeObserver(()=>{draw();drawVol()}).observe(cv);
+  frame();
+}).catch(()=>{$('rt').hidden=true});
 }
 </script>
 </body>

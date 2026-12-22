@@ -1,0 +1,70 @@
+{
+ "blocos": [
+  {
+   "id": "social",
+   "nome": "Vacina e vida social",
+   "desc": "Ter ou não acesso à vacina e o que isso muda no dia a dia: cobrança ao governo, planos para o Carnaval e as festas, celebridades falando da dose. Trata mais da vacina do que da doença.",
+   "temas": [
+    "Vacina e acesso",
+    "Cobrança e disputa política",
+    "Carnaval e festas",
+    "Celebridades",
+    "Medo e autodiagnóstico",
+    "Tentativa de vacinação (relatos)"
+   ],
+   "ramo": {
+    "nome": "Junto com outras doenças",
+    "desc": "Mpox citada ao lado de covid, dengue, sarampo e outras doenças do momento. Quase não fala de Carnaval.",
+    "temas": [
+     "Covid e pandemia",
+     "Outras doenças e crises"
+    ]
+   },
+   "fatos": [
+    [
+     "~85%",
+     "das publicações de cobrança política falam de vacina"
+    ],
+    [
+     "~70%",
+     "da cobrança política também cita o Carnaval"
+    ],
+    [
+     "60%",
+     "das publicações de medo citam o Carnaval"
+    ]
+   ]
+  },
+  {
+   "id": "info",
+   "nome": "Informação sobre a doença",
+   "desc": "O que é a doença, como se pega, quantos casos há e o estigma que vem junto. Aqui circulam notícias, explicações e também a desinformação.",
+   "temas": [
+    "Casos e mortes",
+    "Sintomas e transmissão",
+    "Transmissão sexual em debate (é IST?)",
+    "Recorte LGBT+ e estigma",
+    "Crianças",
+    "Desinformação (como assunto)",
+    "Moralização e ofensa",
+    "Relato em primeira pessoa",
+    "Conteúdo explicativo"
+   ],
+   "fatos": [
+    [
+     "26%",
+     "das publicações sobre desinformação também falam de estigma LGBT+, contra cerca de 5% da conversa toda"
+    ],
+    [
+     "46%",
+     "das publicações sobre crianças tratam de casos e mortes"
+    ],
+    [
+     "~50%",
+     "das publicações sobre sintomas e transmissão falam de casos e mortes"
+    ]
+   ]
+  }
+ ],
+ "nota": "Blocos identificados pelo cruzamento dos assuntos: quanto dois assuntos aparecem na mesma publicação, comparado ao que se esperaria se fossem independentes. Período de 01/11 a 21/12/2026."
+}

@@ -40,6 +40,8 @@ MPOX · Moralização e ofensa_1961293
 MPOX · Relato em primeira pessoa_3712636
 MPOX · Crianças_4760669
 MPOX · Medo e autodiagnóstico_4632651
+MPOX · Outras doenças e crises_9514310
+MPOX · Conteúdo explicativo_7991915
 ```
 
 Um assunto sem nenhuma publicação no período simplesmente não aparece no site, e isso não é erro.
@@ -91,5 +93,7 @@ Só `site/data/observatorio.json` entra no commit. Nunca adicione `pipeline/in/`
 - Em qualquer falha o site continua no ar com os dados da última atualização bem-sucedida.
 
 ## O que não muda nas atualizações automáticas
+
+Os arquivos `site/data/estados.json` (menções por estado), `site/data/rede_tempo.json` (rede ao longo do tempo) e `site/data/blocos.json` (blocos de assuntos) **não** são atualizados por este roteiro. Os dois primeiros têm atualização semanal à parte; não os altere aqui.
 
 A rede de interações no X, os perfis em destaque, a seção "Informe-se bem" e a lista de eventos são mantidos como estão. A rede foi montada com cerca de 51 mil tuítes extraídos um a um e cobre 01/11 a 17/12/2026; atualizá-la é um trabalho à parte, feito sob demanda.
